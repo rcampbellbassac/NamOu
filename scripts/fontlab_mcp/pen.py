@@ -248,7 +248,7 @@ def apply_recipe(polys, recipe, seed="g"):
         op = st["op"]
         if op == "nib":
             pts = nib_polygon(st.get("shape", "round"), st.get("w", 60), st.get("h"), st.get("angle", 0))
-            polys = nib(polys, pts)
+            polys = nib(polys, pts, st.get("min_hole", 300.0))
             half = max(abs(x) for x, _ in pts)
             info["grow_left"] += half
             info["grow_right"] += half
